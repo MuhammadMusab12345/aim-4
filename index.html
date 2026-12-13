@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AIM Warehousing | Storing trust, delivering excellence</title>
+  <meta name="description" content="Secure warehousing and reliable distribution. AIM Warehousing stores, fulfills and delivers your cargo with full visibility.">
+  <meta name="theme-color" content="#071230">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23014798'/%3E%3Cpath d='M32 10l6 15 16-12 10 4 16-14-9-14 9 4-16L10 26l16-1z' fill='%2343ac44'/%3E%3C/svg%3E">
+
+  <!-- Fonts (needs internet; the page falls back to system fonts if offline).
+       Loaded without blocking anything: the first paint and the intro must
+       never wait for a stylesheet that comes from the network. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" media="print" onload="this.media='all'"
+        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+  <noscript>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap">
+  </noscript>
+
+  <!-- The hero paints its first frame before any JS or video data -->
+  <link rel="preload" as="image" href="assets/img/poster.jpg"
+        media="(min-width: 1024px) and (orientation: landscape)">
+  <link rel="preload" as="image" href="assets/img/poster-mobile.jpg"
+        media="(orientation: portrait) and (max-width: 1100px), (orientation: landscape) and (max-height: 520px)">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <main>
+    <!-- The hero is a tall section. The video stays pinned while you scroll and plays forward with your scroll. -->
+    <section class="hero" id="top" data-hero>
+      <div class="hero__sticky" data-sticky>
+
+        <!-- First frame, painted before any JavaScript or video data.
+             Same box, fit and crop as the video below it, so the video
+             simply covers it once it has a decoded frame. -->
+        <picture class="hero__poster">
+          <source media="(orientation: portrait) and (max-width: 1100px), (orientation: landscape) and (max-height: 520px)"
+                  srcset="assets/img/poster-mobile.jpg">
+          <img src="assets/img/poster.jpg" alt="" width="1920" height="1080"
+               fetchpriority="high" decoding="async">
+        </picture>
+
+        <video class="hero__video" data-video
+               muted playsinline webkit-playsinline preload="auto"
+               disablepictureinpicture disableremoteplayback
+               tabindex="-1" aria-hidden="true">
+          <!-- js/main.js picks the file for the current mode
+               (desktop hero-1080, compact hero-m-720) and loads it in the
+               background; the poster underneath stays visible until then.
+               No <source> children on purpose: nothing else may be fetched. -->
+        </video>
+        <div class="hero__scrim"></div>
+
+        <div class="hero__copy">
+         <div class="hero__stages">
+
+          <article class="stage stage--intro" data-stage="0" id="transport">
+            <h1 class="stage__title">
+              <span class="line"><span>Storing trust,</span></span>
+              <span class="line"><span>delivering excellence.</span></span>
+            </h1>
+            <p class="stage__text">Secure warehousing and reliable distribution for businesses that can’t afford a missed delivery.</p>
+            <div class="stage__actions">
+              <a class="btn btn--primary" href="#quote">Get a quote</a>
+              <a class="btn btn--ghost" href="#storage" data-goto="1">See how it works</a>
+            </div>
+          </article>
+
+          <article class="stage" data-stage="1" id="storage">
+            <h2 class="stage__title">Every box <br>accounted for.</h2>
+            <p class="stage__text">Cargo is checked in, labelled and stored in organised, secure bays from the moment it arrives.</p>
+          </article>
+
+          <article class="stage" data-stage="2" id="fulfillment">
+            <h2 class="stage__title">Fulfillment that <br>never slows down.</h2>
+            <p class="stage__text">Orders are scanned, sorted and packed on automated lines, so they leave the dock sooner.</p>
+          </article>
+
+          <article class="stage" data-stage="3" id="network">
+            <h2 class="stage__title">One network, <br>every shipment on time.</h2>
+            <p class="stage__text">From our dock to your customer’s door, you can see where your goods are at every step.</p>
+            <div class="stage__actions">
+              <a class="btn btn--primary" href="#quote">Get a quote</a>
+              <a class="btn btn--ghost" href="#top" data-goto="0">Watch again</a>
+            </div>
+          </article>
+
+         </div>
+        </div>
+
+        <!-- Progress rail: one dot per stage -->
+        <div class="rail" data-rail aria-hidden="true">
+          <span class="rail__fill"></span>
+          <span class="rail__dot"></span>
+          <span class="rail__dot"></span>
+          <span class="rail__dot"></span>
+          <span class="rail__dot"></span>
+        </div>
+
+        <div class="scroll-cue" data-cue aria-hidden="true">
+          <span>Scroll</span><i></i>
+        </div>
+
+        <!-- Mobile progress bar (replaces the side rail) -->
+        <div class="hero__bar" aria-hidden="true"><span></span></div>
+      </div>
+    </section>
+
+    <!-- Normal section after the hero: light background so it contrasts with the dark video -->
+    <section class="section services" id="services">
+      <div class="section__inner">
+        <header class="section__head" data-reveal>
+          <h2 class="section__title">Warehousing built around your cargo.</h2>
+          <p class="section__intro">From the moment goods arrive to the moment they leave, AIM Warehousing keeps them safe, organised and moving.</p>
+        </header>
+
+        <div class="services__grid">
+          <article class="service" data-reveal>
+            <h3>Secure storage</h3>
+            <p>Organised bays, controlled access and careful handling for every pallet and carton.</p>
+          </article>
+          <article class="service" data-reveal>
+            <h3>Order fulfillment</h3>
+            <p>Scanning, sorting, picking and packing on automated lines, so orders leave the dock sooner.</p>
+          </article>
+          <article class="service" data-reveal>
+            <h3>Distribution</h3>
+            <p>Reliable transport from our dock to your customer’s door.</p>
+          </article>
+          <article class="service" data-reveal>
+            <h3>Shipment tracking</h3>
+            <p>Clear updates on where your goods are at every step.</p>
+          </article>
+        </div>
+
+        <div class="section__cta" data-reveal>
+          <a class="btn btn--primary" href="#quote">Get a quote</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <noscript>
+    <style>
+      .stage--intro .line>span{transform:none}
+      .hero{height:auto}
+      .hero__sticky{height:100vh;height:100svh}
+      /* no JS = no video and no --copy-h: show the poster full height
+         and hang the headline over it instead of below the fold */
+      .hero__video,.hero__poster{height:100%;-webkit-mask-image:none;mask-image:none}
+      .hero__scrim{display:block}
+      .hero__copy{height:auto;background:none;padding-top:0}
+      .stage{top:auto;bottom:0}
+    </style>
+  </noscript>
+  <script src="js/main.js"></script>
+</body>
+</html>

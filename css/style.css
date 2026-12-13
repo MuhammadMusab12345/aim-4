@@ -1,0 +1,552 @@
+/* ==========================================================
+   AIM Warehousing: scroll hero
+   Colors are taken from the AIM logo (blue + green).
+   ========================================================== */
+
+:root {
+  --navy: #071230;
+  --blue: #014798;
+  --green: #43ac44;
+  --green-hi: #5cc85d;
+  --white: #ffffff;
+
+  --ff-head: 'Bricolage Grotesque', 'Arial Narrow', system-ui, sans-serif;
+  --ff-body: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  --pad: clamp(20px, 4.6vw, 72px);
+  --copy-bottom: clamp(24px, 6.5vh, 80px);
+
+  /* How long the hero scrolls. Bigger = slower video.
+     Desktop = 600vh; COMPACT mode (js/main.js) = 460vh, set further down. */
+  --scroll-length: 600vh;
+
+  /* Bottom scrim strength; JS updates --scrim per text stage */
+  --scrim: .32;
+  --scrim-k: 1;
+
+  /* Horizontal crop of the hero picture: the eased start (AIM mark on the
+     truck) in desktop mode, centered in compact mode (which has no logo).
+     js/main.js animates it to 50% during stage 0 on desktop. */
+  --obj-x: 35%;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--navy);
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  background: var(--navy);
+  color: var(--white);
+  font-family: var(--ff-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img { display: block; max-width: 100%; }
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--green-hi);
+  outline-offset: 3px;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 1rem 1.6rem;
+  border-radius: 999px;
+  font: 600 .98rem/1 var(--ff-body);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .25s ease, border-color .25s ease, transform .25s ease, color .25s ease;
+}
+
+.btn--primary { background: var(--green); color: var(--navy); }
+.btn--primary:hover { background: var(--green-hi); transform: translateY(-1px); }
+
+.btn--ghost {
+  border: 1.5px solid rgba(255, 255, 255, .5);
+  color: var(--white);
+}
+.btn--ghost:hover { border-color: var(--white); background: rgba(255, 255, 255, .1); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  height: calc(100vh + var(--scroll-length));
+  height: calc(100svh + var(--scroll-length));
+}
+
+.hero__sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+/* The poster is the first frame and paints before any JS or video data;
+   the video sits on top of it (DOM order) and covers it as soon as it has
+   a decoded frame. Both share the same box, fit and crop, so the handover
+   is invisible. The video background is transparent for the same reason. */
+.hero__poster,
+.hero__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* eased from 35% (AIM mark on the truck) to centered after stage 0 */
+  object-position: var(--obj-x) 50%;
+}
+.hero__poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--obj-x) 50%;
+}
+.hero__video { background: transparent; }
+
+/* One soft bottom gradient only; JS sets --scrim per stage.
+   Corners and edges of the video stay natural (text-shadow does legibility). */
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg,
+    rgba(7, 18, 48, calc(var(--scrim) * var(--scrim-k))) 0%,
+    rgba(7, 18, 48, 0) 55%);
+}
+
+.hero__copy {
+  position: absolute;
+  left: calc(var(--pad) + env(safe-area-inset-left, 0px));
+  right: calc(var(--pad) + env(safe-area-inset-right, 0px));
+  bottom: calc(var(--copy-bottom) + env(safe-area-inset-bottom, 0px));
+  height: 0;
+}
+
+/* Wrapper the stages live in: it fills the copy panel once the panel has a
+   height (portrait phones). On desktop the copy is 0 tall, so nothing moves. */
+.hero__stages {
+  position: relative;
+  height: 100%;
+}
+
+/* Each stage sits in the same spot; JS fades them in and out with scroll */
+.stage {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(100%, 62rem);
+  will-change: opacity, transform;
+}
+.stage:not(.stage--intro) { opacity: 0; visibility: hidden; }
+
+.stage__title {
+  margin: 0;
+  font-family: var(--ff-head);
+  font-weight: 800;
+  font-size: clamp(2.5rem, 5.5vw, 5.4rem);
+  line-height: .98;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, .45), 0 4px 32px rgba(0, 0, 0, .4);
+}
+
+.stage__text {
+  margin: clamp(14px, 2.4vh, 24px) 0 0;
+  max-width: 44ch;
+  font-size: clamp(1rem, 1.3vw, 1.2rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, .88);
+  text-shadow: 0 1px 12px rgba(0, 0, 0, .5);
+}
+
+.stage__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(20px, 3.4vh, 34px);
+}
+
+/* The one load-in moment: the opening headline rises line by line */
+.line { display: block; overflow: hidden; padding-bottom: .1em; margin-bottom: -.1em; }
+.line > span {
+  display: inline-block;
+  transform: translateY(108%);
+  transition: transform 1s cubic-bezier(.2, .7, .1, 1);
+}
+.stage--intro .stage__text,
+.stage--intro .stage__actions {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .9s ease .7s, transform .9s cubic-bezier(.2, .7, .1, 1) .7s;
+}
+.is-ready .line > span { transform: none; }
+.is-ready .line:nth-child(2) > span { transition-delay: .12s; }
+.is-ready .stage--intro .stage__text,
+.is-ready .stage--intro .stage__actions { opacity: 1; transform: none; }
+.is-ready .stage--intro .stage__actions { transition-delay: .85s; }
+
+
+/* Opening stage: compact so the AIM logo on the truck stays visible above it */
+@media (min-width: 761px) {
+  .stage--intro { width: 100%; }
+  .stage--intro .stage__title { font-size: clamp(2rem, 4.3vw, 4.2rem); }
+  .stage--intro .line { display: inline-block; vertical-align: top; }
+  .stage--intro .stage__text { max-width: 62ch; margin-top: clamp(10px, 1.8vh, 18px); }
+  .stage--intro .stage__actions { margin-top: clamp(16px, 2.6vh, 26px); }
+}
+
+/* ---------- Progress rail ---------- */
+.rail {
+  position: absolute;
+  right: var(--pad);
+  top: 50%;
+  width: 2px;
+  height: clamp(130px, 24vh, 220px);
+  transform: translateY(-50%);
+  background: rgba(255, 255, 255, .28);
+  border-radius: 2px;
+}
+.rail__fill {
+  position: absolute;
+  inset: 0;
+  background: var(--green);
+  border-radius: 2px;
+  transform-origin: top;
+  transform: scaleY(var(--p, 0));
+}
+.rail__dot {
+  position: absolute;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  background: var(--navy);
+  border: 2px solid rgba(255, 255, 255, .6);
+  transition: background-color .3s ease, border-color .3s ease, transform .3s ease;
+}
+.rail__dot.is-on { background: var(--green); border-color: var(--green); }
+.rail__dot.is-current { transform: scale(1.35); border-color: var(--white); }
+
+/* ---------- Scroll cue ---------- */
+.scroll-cue {
+  position: absolute;
+  right: calc(var(--pad) + 22px);
+  bottom: var(--copy-bottom);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: .85rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, .85);
+  transition: opacity .4s ease;
+}
+.scroll-cue i {
+  position: relative;
+  display: block;
+  width: 1.5px;
+  height: 46px;
+  background: rgba(255, 255, 255, .3);
+  overflow: hidden;
+}
+.scroll-cue i::after {
+  content: '';
+  position: absolute;
+  left: 0; top: 0;
+  width: 100%;
+  height: 40%;
+  background: var(--white);
+  animation: cue 1.8s cubic-bezier(.6, 0, .3, 1) infinite;
+}
+@keyframes cue {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(260%); }
+}
+
+/* ---------- Mobile progress bar (replaces the hidden side rail) ---------- */
+.hero__bar { display: none; }
+
+/* ---------- Section after the hero (light, so it contrasts) ---------- */
+.section {
+  background: #f4f7fb;
+  color: var(--navy);
+  padding: clamp(72px, 11vw, 150px) var(--pad);
+}
+.section__inner { max-width: 1200px; margin: 0 auto; }
+
+.section__title {
+  margin: 0;
+  font-family: var(--ff-head);
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 4rem);
+  line-height: 1.02;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.section__intro {
+  margin: clamp(16px, 2vw, 24px) 0 0;
+  max-width: 58ch;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.6;
+  color: rgba(7, 18, 48, .72);
+}
+
+.services__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(28px, 4vw, 52px);
+  margin-top: clamp(40px, 6vw, 72px);
+}
+
+.service {
+  position: relative;
+  border-top: 1px solid rgba(7, 18, 48, .14);
+  padding-top: clamp(18px, 2vw, 26px);
+}
+/* short green bar sitting on the top border */
+.service::before {
+  content: '';
+  position: absolute;
+  top: -1.5px;
+  left: 0;
+  width: 44px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--green);
+}
+.service h3 {
+  margin: 0;
+  font-family: var(--ff-head);
+  font-weight: 700;
+  font-size: clamp(1.3rem, 1rem + 1.2vw, 1.4rem);
+  line-height: 1.2;
+  letter-spacing: -.02em;
+}
+.service p {
+  margin: 10px 0 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(7, 18, 48, .72);
+}
+
+.section__cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(40px, 6vw, 64px);
+}
+
+/* light reveal on scroll: fade + 16px rise, once */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .1, 1);
+}
+[data-reveal].is-in { opacity: 1; transform: none; }
+
+/* 2 x 2 grid from 760px up */
+@media (min-width: 760px) {
+  .services__grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 760px) {
+  .rail, .scroll-cue { display: none; }
+  .stage__title { font-size: clamp(2.1rem, 10vw, 3.3rem); }
+  .stage__title br { display: none; }
+  .stage__text { max-width: 36ch; }
+  .btn { padding: .9rem 1.3rem; }
+
+  /* a touch more scrim on small screens (max alpha ~.5) */
+  :root { --scrim-k: 1.5; }
+
+  /* slim 3px progress bar at the bottom while the hero is pinned */
+  .hero__bar {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: rgba(255, 255, 255, .16);
+  }
+  .hero__bar span {
+    display: block;
+    height: 100%;
+    background: var(--green);
+    transform: scaleX(var(--p, 0));
+    transform-origin: left;
+  }
+}
+
+/* very narrow phones: stack the buttons full width (the services CTA only —
+   the hero keeps the split-screen layout below, which never stacks them) */
+@media (max-width: 379px) {
+  .section__cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .section__cta .btn { width: 100%; }
+}
+/* narrow landscape keeps the old full-width stack */
+@media (max-width: 379px) and (orientation: landscape) {
+  .stage__actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .stage__actions .btn { width: 100%; }
+}
+
+/* Short, wide screens (phones on their side, small laptops) */
+@media (max-height: 520px) {
+  .stage__title { font-size: clamp(1.6rem, 4.5vw, 2.8rem); }
+  .stage__text { display: none; }
+  .stage__actions { margin-top: 14px; }
+  :root { --copy-bottom: 16px; }
+}
+
+/* ==========================================================
+   COMPACT MODE (same media query as MODE_MQ in js/main.js):
+   portrait up to 1100px wide, or landscape up to 520px tall.
+   Shorter scroll, so the trimmed hero-m-720 plays at a readable pace.
+   ========================================================== */
+@media (orientation: portrait) and (max-width: 1100px),
+       (orientation: landscape) and (max-height: 520px) {
+  :root { --scroll-length: 460vh; --obj-x: 50%; }
+}
+
+/* ==========================================================
+   PORTRAIT COMPACT: split screen.
+   Video on top, copy on a solid navy panel underneath.
+   No scrim here — the copy never sits on the video.
+   --copy-h (panel height) is measured by JS:
+   tallest .stage + 20px top padding + 24px + safe-area bottom padding.
+   The text hangs from the TOP of the panel, so there is never a gap
+   between the faded edge of the video and the headline.
+   ========================================================== */
+@media (orientation: portrait) and (max-width: 1100px) {
+
+  .hero__scrim { display: none; }
+
+  .rail, .scroll-cue { display: none; }
+
+  /* slim progress bar at the very bottom of the screen */
+  .hero__bar {
+    display: block;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: rgba(255, 255, 255, .16);
+  }
+  .hero__bar span {
+    display: block;
+    height: 100%;
+    background: var(--green);
+    transform: scaleX(var(--p, 0));
+    transform-origin: left;
+  }
+
+  .hero__video,
+  .hero__poster {
+    top: 0;
+    left: 0;
+    right: auto;
+    bottom: auto;
+    width: 100%;
+    height: calc(100svh - var(--copy-h, 0px));
+    -webkit-mask-image: linear-gradient(#000 84%, transparent);
+    mask-image: linear-gradient(#000 84%, transparent);
+  }
+
+  .hero__copy {
+    top: auto;
+    bottom: 0;
+    height: var(--copy-h, 0px);
+    padding-top: 20px;
+    padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    background: var(--navy);
+  }
+
+  /* stages hang from the top of the panel (they used to sit on the bottom) */
+  .stage {
+    top: 0;
+    bottom: auto;
+  }
+
+  .stage__title,
+  .stage--intro .stage__title {
+    font-size: clamp(2rem, 9vw, 3rem);
+    line-height: 1.02;
+  }
+
+  /* stacked lines, like on the narrowest phones */
+  .stage--intro { width: 100%; }
+  .stage--intro .line { display: block; }
+
+  .stage__text {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+    margin-top: clamp(10px, 1.7vh, 16px);
+    font-size: max(16px, 1rem);
+    line-height: 1.5;
+  }
+
+  /* JS adds .is-compact when the video box would drop under 40svh */
+  .hero.is-compact .stage__text { display: none; }
+
+  /* Buttons: one row. Primary stays a button, the second one is a text link. */
+  .stage__actions {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: clamp(4px, 1.4vw, 12px);
+    margin-top: clamp(16px, 2.6vh, 26px);
+  }
+  .stage__actions .btn {
+    width: auto;
+    min-height: 48px;
+    padding: .85rem 1.3rem;
+    font-size: .95rem;
+  }
+  .stage__actions .btn--ghost {
+    gap: .3em;
+    padding: .85rem .35rem;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: rgba(255, 255, 255, .92);
+    font-size: .92rem;
+  }
+  .stage__actions .btn--ghost:hover {
+    background: none;
+    border: 0;
+    color: var(--white);
+  }
+  .stage__actions .btn--ghost::after { content: '→'; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .line > span,
+  .stage--intro .stage__text,
+  .stage--intro .stage__actions { transition: none; }
+  .scroll-cue i::after { animation: none; }
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+}

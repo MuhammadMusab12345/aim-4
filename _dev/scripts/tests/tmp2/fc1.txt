@@ -1,0 +1,9 @@
+[0:v]scale=w=460:h=820:force_original_aspect_ratio=decrease,pad=460:820:(ow-iw)/2:(oh-ih)/2:black,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='c390x844 stage1':x=6:y=6:fontsize=22:fontcolor=yellow:box=1:boxcolor=black@0.6[a1];
+[1:v]scale=w=460:h=820:force_original_aspect_ratio=decrease,pad=460:820:(ow-iw)/2:(oh-ih)/2:black,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='c390x844 stage3':x=6:y=6:fontsize=22:fontcolor=yellow:box=1:boxcolor=black@0.6[a2];
+[2:v]scale=w=460:h=820:force_original_aspect_ratio=decrease,pad=460:820:(ow-iw)/2:(oh-ih)/2:black,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='c360x740 stage0':x=6:y=6:fontsize=22:fontcolor=yellow:box=1:boxcolor=black@0.6[a3];
+[3:v]scale=w=460:h=820:force_original_aspect_ratio=decrease,pad=460:820:(ow-iw)/2:(oh-ih)/2:black,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='c768x1024 stage0':x=6:y=6:fontsize=22:fontcolor=yellow:box=1:boxcolor=black@0.6[a4];
+[4:v]scale=w=460:h=820:force_original_aspect_ratio=decrease,pad=460:820:(ow-iw)/2:(oh-ih)/2:black,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='c844x390 stage0':x=6:y=6:fontsize=22:fontcolor=yellow:box=1:boxcolor=black@0.6[a5];
+[5:v]scale=w=460:h=820:force_original_aspect_ratio=decrease,pad=460:820:(ow-iw)/2:(oh-ih)/2:black,drawtext=fontfile='C\:/Windows/Fonts/arial.ttf':text='c390x844 end':x=6:y=6:fontsize=22:fontcolor=yellow:box=1:boxcolor=black@0.6[a6];
+[a1][a2][a3]hstack=3[r1];
+[a4][a5][a6]hstack=3[r2];
+[r1][r2]vstack=2[out]

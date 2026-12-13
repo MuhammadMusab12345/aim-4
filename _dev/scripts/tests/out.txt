@@ -1,0 +1,68 @@
+﻿ok   320x568   stage0  videoH=280px(49.3%) copyH=288px floor=544 objX=26.0% sharp=241 | s0 300->544 32px p=3L@16px btn[Get a quote:124x48 / See how it works:148x48]
+ok   320x568   stage1  videoH=280px(49.3%) copyH=288px floor=544 objX=50.0% sharp=241 | s1 397->544 32px p=3L@16px btn[]
+ok   320x568   stage2  videoH=280px(49.3%) copyH=288px floor=544 objX=50.0% sharp=241 | s2 397->544 32px p=3L@16px btn[]
+ok   320x568   stage3  videoH=280px(49.3%) copyH=288px floor=544 objX=50.0% sharp=241 | s3 333->544 32px p=3L@16px btn[Get a quote:124x48 / Watch again:116x48]
+ok   320x568   rot     copyH 288px -> landscape overlay -> 288px videoH=280/568 hScroll=0
+ok   320x568   scrub   scrub={"distinct":17,"maxRegression":0,"maxJump":2.93,"err":-0.002,"ok":true} errors=0
+ok   360x640   stage0  videoH=382px(59.7%) copyH=258px floor=616 objX=26.0% sharp=329 | s0 402->616 32.4px p=3L@16px btn[Get a quote:124x48 / See how it works:148x48]
+ok   360x640   stage1  videoH=382px(59.7%) copyH=258px floor=616 objX=50.0% sharp=329 | s1 467->616 32.4px p=3L@16px btn[]
+ok   360x640   stage2  videoH=382px(59.7%) copyH=258px floor=616 objX=50.0% sharp=329 | s2 467->616 32.4px p=3L@16px btn[]
+ok   360x640   stage3  videoH=382px(59.7%) copyH=258px floor=616 objX=50.0% sharp=329 | s3 426->616 32.4px p=2L@16px btn[Get a quote:124x48 / Watch again:116x48]
+ok   360x640   rot     copyH 258px -> landscape overlay -> 258px videoH=382/640 hScroll=0
+ok   360x640   scrub   scrub={"distinct":17,"maxRegression":0,"maxJump":3.35,"err":-0.002,"ok":true} errors=0
+ok   360x740   stage0  videoH=478px(64.6%) copyH=262px floor=716 objX=26.0% sharp=411 | s0 498->716 32.4px p=3L@16px btn[Get a quote:124x48 / See how it works:148x48]
+ok   360x740   stage1  videoH=478px(64.6%) copyH=262px floor=716 objX=50.0% sharp=411 | s1 565->716 32.4px p=3L@16px btn[]
+ok   360x740   stage2  videoH=478px(64.6%) copyH=262px floor=716 objX=50.0% sharp=411 | s2 565->716 32.4px p=3L@16px btn[]
+ok   360x740   stage3  videoH=478px(64.6%) copyH=262px floor=716 objX=50.0% sharp=411 | s3 522->716 32.4px p=2L@16px btn[Get a quote:124x48 / Watch again:116x48]
+ok   360x740   rot     copyH 262px -> landscape overlay -> 262px videoH=478/740 hScroll=0
+ok   360x740   scrub   scrub={"distinct":16,"maxRegression":0,"maxJump":3.35,"err":-0.002,"ok":true} errors=0
+ok   375x667   stage0  videoH=405px(60.7%) copyH=262px floor=643 objX=26.0% sharp=348 | s0 426->643 33.75px p=3L@16px btn[Get a quote:124x48 / See how it works:148x48]
+ok   375x667   stage1  videoH=405px(60.7%) copyH=262px floor=643 objX=50.0% sharp=348 | s1 491->643 33.75px p=3L@16px btn[]
+ok   375x667   stage2  videoH=405px(60.7%) copyH=262px floor=643 objX=50.0% sharp=348 | s2 491->643 33.75px p=3L@16px btn[]
+ok   375x667   stage3  videoH=405px(60.7%) copyH=262px floor=643 objX=50.0% sharp=348 | s3 450->643 33.75px p=2L@16px btn[Get a quote:124x48 / Watch again:116x48]
+ok   375x667   rot     copyH 262px -> landscape overlay -> 262px videoH=405/667 hScroll=0
+ok   375x667   scrub   scrub={"distinct":17,"maxRegression":0,"maxJump":4.54,"err":-0.002,"ok":true} errors=0
+ok   390x844   stage0  videoH=572px(67.8%) copyH=272px floor=820 objX=26.0% sharp=492 | s0 592->820 35.1px p=3L@16px btn[Get a quote:124x48 / See how it works:148x48]
+ok   390x844   stage1  videoH=572px(67.8%) copyH=272px floor=820 objX=50.0% sharp=492 | s1 662->820 35.1px p=3L@16px btn[]
+ok   390x844   stage2  videoH=572px(67.8%) copyH=272px floor=820 objX=50.0% sharp=492 | s2 686->820 35.1px p=2L@16px btn[]
+ok   390x844   stage3  videoH=572px(67.8%) copyH=272px floor=820 objX=50.0% sharp=492 | s3 616->820 35.1px p=2L@16px btn[Get a quote:124x48 / Watch again:116x48]
+ok   390x844   rot     copyH 272px -> landscape overlay -> 272px videoH=572/844 hScroll=0
+ok   390x844   scrub   scrub={"distinct":16,"maxRegression":0,"maxJump":3.73,"err":-0.002,"ok":true} errors=0
+ok   412x915   stage0  videoH=660px(72.1%) copyH=255px floor=891 objX=26.0% sharp=568 | s0 680->891 37.08px p=2L@16px btn[Get a quote:124x48 / See how it works:148x48]
+ok   412x915   stage1  videoH=660px(72.1%) copyH=255px floor=891 objX=50.0% sharp=568 | s1 728->891 37.08px p=3L@16px btn[]
+ok   412x915   stage2  videoH=660px(72.1%) copyH=255px floor=891 objX=50.0% sharp=568 | s2 752->891 37.08px p=2L@16px btn[]
+ok   412x915   stage3  videoH=660px(72.1%) copyH=255px floor=891 objX=50.0% sharp=568 | s3 680->891 37.08px p=2L@16px btn[Get a quote:124x48 / Watch again:116x48]
+ok   412x915   rot     copyH 255px -> landscape overlay -> 255px videoH=660/915 hScroll=0
+ok   412x915   scrub   scrub={"distinct":17,"maxRegression":0,"maxJump":3.73,"err":-0.002,"ok":true} errors=0
+ok   430x932   stage0  videoH=673px(72.2%) copyH=259px floor=908 objX=26.0% sharp=579 | s0 693->908 38.7px p=2L@16px btn[Get a quote:124x48 / See how it works:148x48]
+ok   430x932   stage1  videoH=673px(72.2%) copyH=259px floor=908 objX=50.0% sharp=579 | s1 765->908 38.7px p=2L@16px btn[]
+ok   430x932   stage2  videoH=673px(72.2%) copyH=259px floor=908 objX=50.0% sharp=579 | s2 765->908 38.7px p=2L@16px btn[]
+ok   430x932   stage3  videoH=673px(72.2%) copyH=259px floor=908 objX=50.0% sharp=579 | s3 693->908 38.7px p=2L@16px btn[Get a quote:124x48 / Watch again:116x48]
+ok   430x932   rot     copyH 259px -> landscape overlay -> 259px videoH=673/932 hScroll=0
+ok   430x932   scrub   scrub={"distinct":17,"maxRegression":0,"maxJump":3.66,"err":-0.002,"ok":true} errors=0
+ok   768x1024  stage0  videoH=1024px(100%) copyH= floor=Infinity objX=42.5% sharp=461 [overlay] | s0 782->957 33.024px p=2L@16px btn[Get a quote:140x50 / See how it works:180x50]
+ok   768x1024  stage1  videoH=1024px(100%) copyH= floor=Infinity objX=50.0% sharp=461 [overlay] | s1 801->957 42.24px p=2L@16px btn[]
+ok   768x1024  stage2  videoH=1024px(100%) copyH= floor=Infinity objX=50.0% sharp=461 [overlay] | s2 801->957 42.24px p=2L@16px btn[]
+ok   768x1024  stage3  videoH=1024px(100%) copyH= floor=Infinity objX=50.0% sharp=461 [overlay] | s3 717->957 42.24px p=2L@16px btn[Get a quote:140x50 / Watch again:149x50]
+ok   768x1024  rot     copyH - -> landscape overlay ->  videoH=1024/1024 hScroll=0
+ok   768x1024  scrub   scrub={"distinct":14,"maxRegression":0,"maxJump":3.7,"err":-0.002,"ok":true} errors=0
+ok   320x420   stage0  videoH=214px(51%) copyH=206px floor=396 objX=26.0% sharp=184 COMPACT | s0 234->396 32px p=hidden btn[Get a quote:124x48 / See how it works:148x48]
+ok   320x420   stage1  videoH=214px(51%) copyH=206px floor=396 objX=50.0% sharp=184 COMPACT | s1 331->396 32px p=hidden btn[]
+ok   320x420   stage2  videoH=214px(51%) copyH=206px floor=396 objX=50.0% sharp=184 COMPACT | s2 331->396 32px p=hidden btn[]
+ok   320x420   stage3  videoH=214px(51%) copyH=206px floor=396 objX=50.0% sharp=184 COMPACT | s3 267->396 32px p=hidden btn[Get a quote:124x48 / Watch again:116x48]
+ok   320x420   rot     copyH 206px -> landscape overlay -> 206px videoH=214/420 hScroll=0
+ok   320x420   scrub   scrub={"distinct":17,"maxRegression":0,"maxJump":3,"err":-0.002,"ok":true} errors=0
+ok   1440x900  stage0  videoH=900px(100%) copyH= floor=Infinity objX=42.5% sharp=405 [overlay] | s0 634->842 61.92px p=2L@18.72px btn[Get a quote:140x50 / See how it works:180x50]
+ok   1440x900  stage1  videoH=900px(100%) copyH= floor=Infinity objX=50.0% sharp=405 [overlay] | s1 607->842 79.2px p=2L@18.72px btn[]
+ok   1440x900  stage2  videoH=900px(100%) copyH= floor=Infinity objX=50.0% sharp=405 [overlay] | s2 607->842 79.2px p=2L@18.72px btn[]
+ok   1440x900  stage3  videoH=900px(100%) copyH= floor=Infinity objX=50.0% sharp=405 [overlay] | s3 526->842 79.2px p=2L@18.72px btn[Get a quote:140x50 / Watch again:149x50]
+ok   1440x900  rot     copyH - -> landscape overlay ->  videoH=900/900 hScroll=0
+ok   1440x900  scrub   scrub={"distinct":14,"maxRegression":0,"maxJump":4.39,"err":-0.002,"ok":true} errors=0
+ok   740x360   stage0  videoH=360px(100%) copyH= floor=Infinity objX=42.5% sharp=162 [overlay] | s0 217->344 33.3px p=hidden btn[Get a quote:131x48 / See how it works:171x48]
+ok   740x360   stage1  videoH=360px(100%) copyH= floor=Infinity objX=50.0% sharp=162 [overlay] | s1 311->344 33.3px p=hidden btn[]
+ok   740x360   stage2  videoH=360px(100%) copyH= floor=Infinity objX=50.0% sharp=162 [overlay] | s2 311->344 33.3px p=hidden btn[]
+ok   740x360   stage3  videoH=360px(100%) copyH= floor=Infinity objX=50.0% sharp=162 [overlay] | s3 249->344 33.3px p=hidden btn[Get a quote:131x48 / Watch again:140x48]
+ok   740x360   rot     copyH - -> landscape portrait! ->  videoH=360/360 hScroll=0
+ok   740x360   scrub   scrub={"distinct":17,"maxRegression":0,"maxJump":3.97,"err":-0.002,"ok":true} errors=0
+
+0 problem rows of 66
